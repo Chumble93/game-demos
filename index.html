@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charles Humble — Game Demos</title>
+<meta name="description" content="Showcase for N.O.R.T.O.N. and Borrowed Time, two games in development by Charles Humble.">
+<style>
+  :root {
+    --bg: #0b0c10;
+    --panel: #14161d;
+    --panel-2: #1b1e27;
+    --line: #2a2e3a;
+    --text: #e6e8ee;
+    --muted: #9aa1b2;
+    --accent: #ff4b3a;
+    --accent-2: #f2b33d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent-2); }
+  header.hero {
+    padding: 72px 24px 56px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255, 75, 58, 0.18), transparent 60%),
+      linear-gradient(180deg, #11131a, var(--bg));
+    border-bottom: 1px solid var(--line);
+  }
+  header.hero .eyebrow {
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+  header.hero h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    letter-spacing: 0.04em;
+  }
+  header.hero p { color: var(--muted); max-width: 620px; margin: 14px auto 28px; }
+  nav.jump { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  nav.jump a {
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+  }
+  nav.jump a:hover { border-color: var(--accent); }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section.game { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    border: 1px solid var(--line);
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 14px; letter-spacing: 0.03em; }
+  .pitch { font-size: 1.08rem; color: #cfd3dd; max-width: 820px; }
+  h3 { font-size: 1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 36px 0 12px; }
+  ul.features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px 24px;
+  }
+  ul.features li {
+    position: relative;
+    padding: 10px 14px 10px 34px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  ul.features li::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 1.15em;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  figure {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  figure.wide { grid-column: 1 / -1; }
+  figure img { display: block; width: 100%; height: auto; }
+  figure.portrait img { aspect-ratio: 8 / 9; object-fit: cover; }
+  figcaption { padding: 10px 14px; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); }
+  .card {
+    margin-top: 8px;
+    padding: 36px 32px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0 12px, transparent 12px 24px),
+      linear-gradient(135deg, var(--panel-2), var(--panel));
+    text-align: center;
+  }
+  .card .clock {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+  .card p { color: var(--muted); margin: 8px 0 0; }
+  .maps { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .maps span {
+    font-family: Consolas, "Courier New", monospace;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 6px 14px;
+    border-radius: 4px;
+    color: var(--text);
+  }
+  .downloads {
+    margin: 56px 0;
+    padding: 28px 32px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent-2);
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  .downloads h2 { font-size: 1.4rem; margin-bottom: 6px; }
+  .downloads p { margin: 0; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 24px 40px; }
+  @media (max-width: 720px) {
+    .gallery { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Charles Humble</p>
+  <h1>Game Demos</h1>
+  <p>Two games in development: a co-op horde-survival shooter and an asymmetric hunt. Art, features and download news live here.</p>
+  <nav class="jump">
+    <a href="#norton">N.O.R.T.O.N.</a>
+    <a href="#borrowed-time">Borrowed Time</a>
+    <a href="#downloads">Downloads</a>
+  </nav>
+</header>
+
+<main>
+  <section class="game" id="norton">
+    <span class="tag">Unity &middot; Co-op multiplayer FPS</span>
+    <h2>N.O.R.T.O.N.</h2>
+    <p class="pitch">N.O.R.T.O.N. is a co-op horde-survival FPS for 1&ndash;8 players, facing a rogue network AI that has turned a robot army against you. Each level is one of its nodes, defended by escalating waves and a boss; kill the boss and that node goes offline. Difficulty grows with time survived, so the pressure never lets up, and every run makes you stronger through XP level-ups, resources and permanent Credit upgrades.</p>
+
+    <h3>In the game now</h3>
+    <ul class="features">
+      <li>Co-op for 1&ndash;8 players over Unity Relay with join codes; solo play hosts itself.</li>
+      <li>Waves that escalate every 15 seconds with no difficulty ceiling, scaled by player count.</li>
+      <li>Three ground nodes: scrapyard, factory and power plant, each ending in a boss fight.</li>
+      <li>The Scrap Reaver boss: a walking scrap mech with cannon volleys, hoverbot adds and armor plates.</li>
+      <li>Assault Mech mini-boss with a three-weapon attack loop and lock-on and charge-up telegraphs.</li>
+      <li>Timed floor hazards placed across the ground nodes.</li>
+      <li>Bonus loot from mini-boss and Heavy-tier hoverbot kills, plus a resource reward for clearing a node.</li>
+      <li>A ship ending after the last ground node, with a choice to fly to space or end the run.</li>
+      <li>Space flight in an asteroid field: destroy four relay stations, then fight the core boss.</li>
+      <li>An on-foot Core Arena where the two-form core boss fights through its phases.</li>
+      <li>Blaster, shotgun, launcher, melee stick with block, five grenade types and a jetpack.</li>
+      <li>Level-up upgrade picks, a permanent Credit shop, and a local top-10 leaderboard.</li>
+      <li>Crosshair hitmarker on direct hits.</li>
+    </ul>
+
+    <h3>Art</h3>
+    <div class="gallery">
+      <figure class="portrait">
+        <img src="assets/assault-mech-v7.jpg" width="960" height="1080" loading="lazy" alt="4.2 m Bipedal Assault Mech, hero render">
+        <figcaption>Bipedal Assault Mech (4.2 m), mini-boss</figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="assets/heavy-damaged-mech-v5.jpg" width="960" height="1080" loading="lazy" alt="8.7 m Heavy Damaged Assault Mech, hero render">
+        <figcaption>Heavy Damaged Assault Mech (8.7 m), boss</figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="assets/norton-v66-boss-v2.jpg" width="960" height="1080" loading="lazy" alt="8.7 m N.O.R.T.O.N. v6.6 Heavy Boss Mech, hero render">
+        <figcaption>N.O.R.T.O.N. v6.6 Heavy Boss Mech (8.7 m), boss</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="assets/assault-mech-v7-sheet.jpg" width="1600" height="514" loading="lazy" alt="Bipedal Assault Mech concept sheet beside the hero and front renders">
+        <figcaption>Bipedal Assault Mech: concept sheet and renders</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="assets/heavy-damaged-mech-v5-sheet.jpg" width="1600" height="696" loading="lazy" alt="Heavy Damaged Assault Mech concept sheet beside the hero render">
+        <figcaption>Heavy Damaged Assault Mech: concept sheet and render</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="assets/norton-v66-boss-v2-sheet.jpg" width="1600" height="696" loading="lazy" alt="N.O.R.T.O.N. v6.6 Heavy Boss Mech concept sheet beside the hero render">
+        <figcaption>N.O.R.T.O.N. v6.6 Heavy Boss Mech: concept sheet and render</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="game" id="borrowed-time">
+    <span class="tag">Kilonova / Starforge engine &middot; C++20 &middot; DirectX 12</span>
+    <h2>Borrowed Time</h2>
+    <p class="pitch">Borrowed Time is an asymmetric survival game: one survivor hunted by one killer. The survivor wins by reaching the exit and leaving the map; the killer wins when the survivor is dead. A session runs three rounds across the Mall, the Night Market and the Warehouse, with the score carried from round to round.</p>
+
+    <h3>In the game now</h3>
+    <ul class="features">
+      <li>Three maps in a fixed session order: Mall, Night Market, Warehouse.</li>
+      <li>Calm, Shaken and Dead statuses; a Shaken survivor sprints at 80% speed.</li>
+      <li>Hide spots, doors the survivor can open and close, stairs between floors, and contact hazards.</li>
+      <li>A killer with a sight cone and hearing, who searches the last place it saw or heard the survivor.</li>
+      <li>Survivor abilities on Q: Flash stuns the killer, Disrupt delays an armed hazard, Decoy plants a noise cue, and Surge sprints through the Shaken penalty.</li>
+      <li>Ability choice with <code>--ability=flash|disrupt|decoy|surge</code>, kept across rounds.</li>
+      <li>Killer Dread, a 0&ndash;100 resource that regenerates over time.</li>
+      <li>Chain-reaction hazard rules: linked hazards fire in sequence, with quiet warning cues.</li>
+      <li>A versioned career save that keeps totals such as matches, escapes, deaths and hazard hits.</li>
+      <li>Minimap, status screen tint, HUD readouts and a saved best session score.</li>
+    </ul>
+
+    <h3>Art</h3>
+    <div class="card">
+      <div class="clock">BORROWED TIME</div>
+      <p>Art is still to come. The rebuild draws greybox levels in the Kilonova / Starforge engine.</p>
+      <div class="maps"><span>mall</span><span>night_market</span><span>warehouse</span></div>
+    </div>
+  </section>
+
+  <section class="downloads" id="downloads">
+    <h2>Downloads</h2>
+    <p>No playable builds are posted yet. Playable builds will be posted under <a href="https://github.com/Chumble93/game-demos/releases">Releases</a>.</p>
+  </section>
+</main>
+
+<footer>Charles Humble &middot; Both games are in development.</footer>
+</body>
+</html>
